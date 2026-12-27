@@ -12,6 +12,10 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
  if((b=c('a.bt'))&&document.body.dataset.n){const z=q('.sz .on'),u=new URLSearchParams({s:document.body.dataset.n});if(z)u.set('r',z.textContent+' см');b.href='zamovyty.html?'+u}});
 document.addEventListener('scroll',e=>{const t=e.target;if(t.className=='tr')q('.ct',t.parentNode).textContent=(Math.round(t.scrollLeft/t.clientWidth)+1)+' / '+t.children.length},true);
 if(L)L.addEventListener('keydown',e=>{if(e.key=='ArrowRight')lb(g+1);if(e.key=='ArrowLeft')lb(g-1)});
+// Відео: пауза кнопкою, без руху за налаштуванням пристрою
+const v=q('.hv video'),pz=q('.pz');
+if(v){const set=()=>{pz.setAttribute('aria-label',v.paused?'Увімкнути відео':'Зупинити відео');q('path',pz).setAttribute('d',v.paused?'M8 5.5v13l10.5-6.5z':'M8 6h2.5v12H8zM13.5 6H16v12h-2.5z')};
+ v.addEventListener('play',set);v.addEventListener('pause',set);pz.addEventListener('click',()=>v.paused?v.play():v.pause());if(calm){v.autoplay=false;v.pause()}set()}
 const f=q('form');
 if(f){const u=new URLSearchParams(location.search);if(u.get('s'))q('#f0').value=u.get('s').slice(0,80);if(u.get('r'))q('#f1').value=u.get('r').slice(0,30);
  f.addEventListener('submit',e=>{e.preventDefault();q('[role=status]').textContent='Це прототип: запит нікуди не надіслано.'})}
